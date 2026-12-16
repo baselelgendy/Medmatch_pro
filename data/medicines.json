@@ -1,0 +1,195 @@
+[
+  {
+    "id": "cetal-500",
+    "name": "Cetal 500 mg",
+    "arabic": "سيتال ٥٠٠ مجم",
+    "aliases": [
+      "سيتال",
+      "cetal"
+    ],
+    "ingredients": {
+      "paracetamol": "500 mg"
+    },
+    "form": "tablet",
+    "route": "oral",
+    "page": null,
+    "note": "عينة تجريبية للتعلّم. راجع نشرة العبوة والصيدلي، ومفيش رقم صفحة مسجّل من قائمة هيئة الدواء."
+  },
+  {
+    "id": "cetal-1000",
+    "name": "Cetal 1000 mg",
+    "arabic": "سيتال ١٠٠٠ مجم",
+    "aliases": [
+      "سيتال",
+      "cetal"
+    ],
+    "ingredients": {
+      "paracetamol": "1000 mg"
+    },
+    "form": "tablet",
+    "route": "oral",
+    "page": null,
+    "note": "عينة تجريبية للتعلّم. راجع نشرة العبوة والصيدلي، ومفيش رقم صفحة مسجّل من قائمة هيئة الدواء."
+  },
+  {
+    "id": "cetal-susp",
+    "name": "Cetal 250 mg/5 ml suspension",
+    "arabic": "سيتال ٢٥٠ مجم / ٥ مل معلق",
+    "aliases": [
+      "سيتال",
+      "cetal"
+    ],
+    "ingredients": {
+      "paracetamol": "250 mg/5 ml"
+    },
+    "form": "suspension",
+    "route": "oral",
+    "page": null,
+    "note": "عينة تجريبية للتعلّم. راجع نشرة العبوة والصيدلي، ومفيش رقم صفحة مسجّل من قائمة هيئة الدواء."
+  },
+  {
+    "id": "cetal-supp",
+    "name": "Cetal 125 mg suppository",
+    "arabic": "سيتال ١٢٥ مجم لبوس",
+    "aliases": [
+      "سيتال",
+      "cetal"
+    ],
+    "ingredients": {
+      "paracetamol": "125 mg"
+    },
+    "form": "suppository",
+    "route": "rectal",
+    "page": null,
+    "note": "عينة تجريبية للتعلّم. راجع نشرة العبوة والصيدلي، ومفيش رقم صفحة مسجّل من قائمة هيئة الدواء."
+  },
+  {
+    "id": "abimol-500",
+    "name": "Abimol 500 mg",
+    "arabic": "أبيمول ٥٠٠ مجم",
+    "aliases": [
+      "ابيمول",
+      "abimol"
+    ],
+    "ingredients": {
+      "paracetamol": "500 mg"
+    },
+    "form": "tablet",
+    "route": "oral",
+    "page": null,
+    "note": "عينة تجريبية للتعلّم. راجع نشرة العبوة والصيدلي، ومفيش رقم صفحة مسجّل من قائمة هيئة الدواء."
+  },
+  {
+    "id": "paragesic-500",
+    "name": "Paragesic 500 mg",
+    "arabic": "باراجيسك ٥٠٠ مجم",
+    "aliases": [
+      "باراجيسك",
+      "paragesic"
+    ],
+    "ingredients": {
+      "paracetamol": "500 mg"
+    },
+    "form": "tablet",
+    "route": "oral",
+    "page": null,
+    "note": "عينة تجريبية للتعلّم. راجع نشرة العبوة والصيدلي، ومفيش رقم صفحة مسجّل من قائمة هيئة الدواء."
+  },
+  {
+    "id": "panadol-advance",
+    "name": "Panadol Advance",
+    "arabic": "بانادول أدفانس",
+    "aliases": [
+      "بانادول",
+      "panadol"
+    ],
+    "ingredients": {
+      "paracetamol": "500 mg"
+    },
+    "form": "film-coated tablet",
+    "route": "oral",
+    "page": null,
+    "note": "عينة تجريبية للتعلّم. راجع نشرة العبوة والصيدلي، ومفيش رقم صفحة مسجّل من قائمة هيئة الدواء."
+  },
+  {
+    "id": "arcadolo-500",
+    "name": "Arcadolo 500 mg",
+    "arabic": "أركادولو ٥٠٠ مجم",
+    "aliases": [
+      "اركادولو",
+      "arcadolo"
+    ],
+    "ingredients": {
+      "paracetamol": "500 mg"
+    },
+    "form": "film-coated tablet",
+    "route": "oral",
+    "page": null,
+    "note": "عينة تجريبية للتعلّم. راجع نشرة العبوة والصيدلي، ومفيش رقم صفحة مسجّل من قائمة هيئة الدواء."
+  },
+  {
+    "id": "arcadolo-susp",
+    "name": "Arcadolo 250 mg/5 ml suspension",
+    "arabic": "أركادولو ٢٥٠ مجم / ٥ مل معلق",
+    "aliases": [
+      "اركادولو",
+      "arcadolo"
+    ],
+    "ingredients": {
+      "paracetamol": "250 mg/5 ml"
+    },
+    "form": "suspension",
+    "route": "oral",
+    "page": null,
+    "note": "عينة تجريبية للتعلّم. راجع نشرة العبوة والصيدلي، ومفيش رقم صفحة مسجّل من قائمة هيئة الدواء."
+  },
+  {
+    "id": "panadol-extra",
+    "name": "Panadol Extra",
+    "arabic": "بانادول إكسترا",
+    "aliases": [
+      "بانادول",
+      "panadol"
+    ],
+    "ingredients": {
+      "paracetamol": "500 mg",
+      "caffeine": "65 mg"
+    },
+    "form": "film-coated tablet",
+    "route": "oral",
+    "page": null,
+    "note": "عينة تجريبية للتعلّم. راجع نشرة العبوة والصيدلي، ومفيش رقم صفحة مسجّل من قائمة هيئة الدواء."
+  },
+  {
+    "id": "brufen-400",
+    "name": "Brufen 400 mg",
+    "arabic": "بروفين ٤٠٠ مجم",
+    "aliases": [
+      "بروفين",
+      "brufen"
+    ],
+    "ingredients": {
+      "ibuprofen": "400 mg"
+    },
+    "form": "sugar-coated tablet",
+    "route": "oral",
+    "page": null,
+    "note": "عينة تجريبية للتعلّم. راجع نشرة العبوة والصيدلي، ومفيش رقم صفحة مسجّل من قائمة هيئة الدواء."
+  },
+  {
+    "id": "brufen-susp",
+    "name": "Brufen 100 mg/5 ml suspension",
+    "arabic": "بروفين ١٠٠ مجم / ٥ مل معلق",
+    "aliases": [
+      "بروفين",
+      "brufen"
+    ],
+    "ingredients": {
+      "ibuprofen": "100 mg/5 ml"
+    },
+    "form": "suspension",
+    "route": "oral",
+    "page": null,
+    "note": "عينة تجريبية للتعلّم. راجع نشرة العبوة والصيدلي، ومفيش رقم صفحة مسجّل من قائمة هيئة الدواء."
+  }
+]

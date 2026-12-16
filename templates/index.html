@@ -1,0 +1,81 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>MedMatch | دليل مقارنة الأدوية</h1>
+<p class="muted">فيه {{ count }} سجل. المصدر: <a href="{{ source }}" target="_blank" rel="noopener">قائمة هيئة الدواء المصرية</a></p>
+
+<form class="row" method="get" action="/">
+  <input type="text" name="q" value="{{ query }}" placeholder="اسم الدواء أو المادة الفعّالة" maxlength="100">
+  <button>بحث</button>
+</form>
+<p class="muted">جرّب:
+  {% for example in examples %}<a href="/?q={{ example | urlencode }}">{{ example }}</a>{% if not loop.last %} · {% endif %}{% endfor %}
+</p>
+
+{% if query and not candidates %}
+  <div class="card no">مفيش سجل بالاسم ده في العينة. راجع الاسم والتركيز والشكل الدوائي.</div>
+{% endif %}
+
+{# أكتر من نتيجة: اختار اللي على العبوة #}
+{% if candidates and not result %}
+  <h2>اختار السجل اللي على العبوة</h2>
+  {% for product in candidates %}
+    <div class="card">
+      <a href="/?q={{ query | urlencode }}&p={{ product.id }}"><b>{{ product.name }}</b></a>
+      ({{ product.arabic }}) · {{ product.form_label }} · {{ product.route_label }}
+    </div>
+  {% endfor %}
+{% endif %}
+
+{% if result %}
+  {% set ref = result.reference %}
+  <h2>{{ ref.name }} ({{ ref.arabic }})</h2>
+  <div class="card">
+    <p><b>المواد الفعّالة:</b>
+      {% for name, strength in ref.composition %}{{ name }} {{ strength }}{% if not loop.last %}، {% endif %}{% endfor %}</p>
+    <p><b>الشكل:</b> {{ ref.form_label }} · <b>الاستخدام:</b> {{ ref.route_label }}</p>
+    <p><a href="{{ ref.source }}" target="_blank" rel="noopener">المصدر: {% if ref.page %}صفحة {{ ref.page }}{% else %}قائمة هيئة الدواء{% endif %}</a>
+      {% if ref.leaflet %} · <a href="{{ ref.leaflet }}" target="_blank" rel="noopener">النشرة</a>{% endif %}</p>
+    {% if ref.note %}<p class="muted">{{ ref.note }}</p>{% endif %}
+  </div>
+
+  <h3>السجلات المطابقة (نفس الحقول الأربعة)</h3>
+  {% for product in result.matches %}
+    <div class="card ok">
+      <b>{{ product.name }}</b> ({{ product.arabic }}) ·
+      <a href="{{ product.source }}" target="_blank" rel="noopener">{% if product.page %}صفحة {{ product.page }}{% else %}المصدر{% endif %}</a>
+    </div>
+  {% else %}
+    <div class="card">مفيش سجل مطابق في العينة الحالية.</div>
+  {% endfor %}
+
+  {% if result.excluded %}
+    <h3>سجلات قريبة اتستبعدت</h3>
+    {% for product, diffs in result.excluded %}
+      <div class="card no">
+        <b>{{ product.name }}</b> · الاختلاف في: {{ diffs | join("، ") }}
+      </div>
+    {% endfor %}
+  {% endif %}
+
+  <h3>اشرحلي</h3>
+  <form class="row" method="post" action="/explain">
+    <input type="hidden" name="p" value="{{ ref.id }}">
+    <input type="hidden" name="q" value="{{ query }}">
+    <select name="focus">
+      {% for key, label in focuses.items() %}
+        <option value="{{ key }}" {% if key == focus %}selected{% endif %}>{{ label }}</option>
+      {% endfor %}
+    </select>
+    <button>اعرض الشرح</button>
+  </form>
+
+  {% if result.explanation %}
+    <div class="card">
+      <ul>
+        {% for point, sentence in result.explanation %}<li>{{ sentence }}</li>{% endfor %}
+      </ul>
+      <p class="muted">وضع التشغيل: {{ "ذكاء اصطناعي" if result.explanation_mode == "ai" else "مباشر من البيانات" }}</p>
+    </div>
+  {% endif %}
+{% endif %}
+{% endblock %}

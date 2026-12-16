@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>مساعد الأعراض | MedMatch</title>
+  <style>
+    body{font-family:"Noto Sans Arabic",sans-serif;max-width:640px;margin:0 auto;padding:16px}
+    #box{border:1px solid #ccc;border-radius:8px;padding:12px;height:60vh;overflow-y:auto}
+    .m{margin:8px 0;padding:8px 12px;border-radius:8px;white-space:pre-wrap}
+    .human{background:#e8f0fe}.ai{background:#f1f3f4}
+    form{display:flex;gap:8px;margin-top:12px}input{flex:1;padding:10px}button{padding:10px 16px}
+  </style>
+</head>
+<body>
+  <h1>مساعد الأعراض</h1>
+  <p><a href="/">← رجوع للبحث</a></p>
+  <div id="box"><div class="m ai">أهلًا! قولّي إيه اللي حاسس بيه (مثلًا: عندي برد).</div></div>
+  <form id="f"><input id="t" placeholder="اكتب هنا..." autocomplete="off" required><button>إرسال</button></form>
+  <script>
+    const box = document.getElementById("box"), f = document.getElementById("f"), t = document.getElementById("t");
+    let history = [];   // [["human","..."],["ai","..."]]
+
+    function add(role, text) {
+      const d = document.createElement("div");
+      d.className = "m " + role;
+      d.textContent = text;
+      box.appendChild(d);
+      box.scrollTop = box.scrollHeight;
+    }
+
+    f.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const message = t.value.trim();
+      if (!message) return;
+      t.value = "";
+      add("human", message);
+      try {
+        const res = await fetch("/chat", {
+          method: "POST",
+          headers: {"Content-Type": "application/json"},
+          body: JSON.stringify({message, history}),
+        });
+        const data = await res.json();
+        add("ai", data.reply);
+        history.push(["human", message], ["ai", data.reply]);
+        history = history.slice(-10);
+      } catch (err) {
+        add("ai", "حصلت مشكلة، جرّب تاني.");
+      }
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}كل الأدوية | MedMatch{% endblock %}
+{% block content %}
+<h1>كل الأدوية</h1>
+<p class="muted">المصدر: <a href="{{ source }}" target="_blank" rel="noopener">قائمة هيئة الدواء المصرية</a></p>
+<div style="overflow-x:auto">
+<table>
+  <tr><th>الاسم</th><th>المواد الفعّالة</th><th>الشكل</th><th>الاستخدام</th><th>المصدر</th></tr>
+  {% for product in products %}
+  <tr>
+    <td><a href="/?q={{ product.name | urlencode }}&p={{ product.id }}">{{ product.name }}</a><br><span class="muted">{{ product.arabic }}</span></td>
+    <td>{% for name, strength in product.composition %}{{ name }} {{ strength }}{% if not loop.last %}<br>{% endif %}{% endfor %}</td>
+    <td>{{ product.form_label }}</td>
+    <td>{{ product.route_label }}</td>
+    <td><a href="{{ product.source }}" target="_blank" rel="noopener">{% if product.page %}ص {{ product.page }}{% else %}المصدر{% endif %}</a></td>
+  </tr>
+  {% endfor %}
+</table>
+</div>
+{% endblock %}
